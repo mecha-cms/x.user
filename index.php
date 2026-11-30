@@ -89,7 +89,7 @@ namespace x\user {
         if (null !== $content) {
             return $content;
         }
-        return \Hook::fire('route.user', [$content, null, $query, $hash]);
+        return \Hook::hit('route.user', [$content, null, $query, $hash]);
     }
     function route__user($content, $path, $query, $hash) {
         if (null !== $content) {
@@ -120,7 +120,7 @@ namespace x\user {
                     \delete($folder . \D . '+' . \D . 'token.txt');
                     $with_alert && \Alert::success('Logged out.');
                     // Trigger the hook
-                    \Hook::fire('on.user.exit', [$file], $user);
+                    \Hook::hit('on.user.exit', [$file], $user);
                 } else {
                     $with_alert && \Alert::error('Invalid token.');
                 }
@@ -193,7 +193,7 @@ namespace x\user {
                 // Show success alert
                 $with_alert && \Alert::success('Logged in.');
                 // Trigger the hook
-                \Hook::fire('on.user.start', [$file], new \User($file));
+                \Hook::hit('on.user.start', [$file], new \User($file));
                 // Redirect to the user page (by default)
                 \kick($kick ?? $link->base('/' . $sub_x, [
                     'kick' => false
@@ -256,7 +256,7 @@ namespace x\user {
                     // Show success alert
                     $with_alert && \Alert::success('Logged in.');
                     // Trigger the hook
-                    \Hook::fire('on.user.enter', [$file], new \User($file));
+                    \Hook::hit('on.user.enter', [$file], new \User($file));
                     // Remove the log-in attempt log
                     \delete($try_file);
                     // Redirect to the home page (by default)
@@ -277,7 +277,7 @@ namespace x\user {
                 // Record log-in attempt
                 \content($try_file, (string) ($try_now + 1), 0600);
                 // Trigger the hook
-                \Hook::fire('on.user.try', [$file, $try_now, $try_max], new \User($file));
+                \Hook::hit('on.user.try', [$file, $try_now, $try_max], new \User($file));
             }
         }
         \kick($link->base('/' . $sub_x, true, true));
