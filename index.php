@@ -134,7 +134,7 @@ namespace x\user {
             return 200;
         }
         // For `/user`
-        $count = \q($it = \g($folder = \LOT . \D . 'user', \x\page\x()));
+        $count = \q(\g($folder = \LOT . \D . 'user', \x\page\x()));
         if ('POST' !== $_SERVER['REQUEST_METHOD']) {
             if (isset($state->x->asset)) {
                 \Asset::set(__DIR__ . \D . 'index' . (\defined("\\TEST") && \TEST ? '.' : '.min.') . 'css', 20.1);
@@ -152,7 +152,7 @@ namespace x\user {
             // Set the `key` value to the only user if it is not present in the HTTP request. This will also entail the
             // elimination of the key field from the user’s log-in form. This way, the only user in the system only has
             // to enter their pass data to sign in.
-            $key = \pathinfo($it->key(), \PATHINFO_FILENAME);
+            $key = \pathinfo(\g($folder, \x\page\x())->key(), \PATHINFO_FILENAME);
         }
         // Check token…
         if (\Is::void($token) || !\check($token, 'user')) {

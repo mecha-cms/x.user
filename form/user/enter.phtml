@@ -6,7 +6,7 @@ $has_users = q(g(LOT . D . 'user', x\page\x())) > 1;
 // First form submit, but fail?
 $first = empty($_SESSION['form']['key']);
 
-echo new HTML(Hook::fire('y.form.user', [[
+echo new HTML(Hook::hit('y.form.user', [[
     0 => 'form',
     1 => [
         'alert' => self::alert(),

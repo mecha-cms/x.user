@@ -3,7 +3,7 @@
 $sub = trim($state->x->user->sub ?? 'user', '/');
 $sub_x = trim($state->x->user->guard->sub ?? $sub, '/');
 
-echo new HTML(Hook::fire('y.form.user', [[
+echo new HTML(Hook::hit('y.form.user', [[
     0 => 'form',
     1 => [
         'alert' => self::alert(),
