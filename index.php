@@ -17,7 +17,7 @@ namespace {
 namespace x\user {
     function page__author($author) {
         $author ??= \first($this->offsetGet('authors') ?? []);
-        if (\is_string($author ?? 0) && '@' === ($author[0] ?? 0) && ($file = \exist(\LOT . \D . 'user' . \D . \substr($author, 1) . '.{' . \x\page\x() . '}', 1))) {
+        if (\is_string($author ?? 0) && '@' === ($author[0] ?? 0) && ($file = \exist(\LOT . \D . 'user' . \D . \substr($author, 1) . '.{' . \x\page\seek() . '}', 1))) {
             return new \User($file);
         }
         return $author;
@@ -33,12 +33,12 @@ namespace x\user {
     }
     function page__user($user) {
         $user ??= \first($this->offsetGet('users') ?? []);
-        // Get user by ID
+        // Get user name by ID
         if (\is_int($user)) {
-            $user = \To::user($user);
+            $user = seek\name($user);
         }
-        // Get user by name
-        if (\is_string($user) && ($file = \exist(\LOT . \D . 'user' . \D . $user . '.{' . \x\page\x() . '}', 1))) {
+        // Get user path by name
+        if (\is_string($user) && ($file = \exist(\LOT . \D . 'user' . \D . $user . '.{' . \x\page\seek() . '}', 1))) {
             return new \User($file);
         }
         return null; // User does not exist
@@ -102,7 +102,7 @@ namespace x\user {
         // For `/user/…`
         if ($name = $state->q('user.name')) {
             $folder = \LOT . \D . 'user' . \D . $name;
-            if (!$file = \exist($folder . '.{' . \x\page\x() . '}', 1)) {
+            if (!$file = \exist($folder . '.{' . \x\page\seek() . '}', 1)) {
                 \lot('t')[] = \i('Error');
                 return 404;
             }
@@ -134,7 +134,7 @@ namespace x\user {
             return 200;
         }
         // For `/user`
-        $count = \q(\g($folder = \LOT . \D . 'user', \x\page\x()));
+        $count = \q(\g($folder = \LOT . \D . 'user', \x\page\seek()));
         if ('POST' !== $_SERVER['REQUEST_METHOD']) {
             if (isset($state->x->asset)) {
                 \Asset::set(__DIR__ . \D . 'index' . (\defined("\\TEST") && \TEST ? '.' : '.min.') . 'css', 20.1);
@@ -152,7 +152,7 @@ namespace x\user {
             // Set the `key` value to the only user if it is not present in the HTTP request. This will also entail the
             // elimination of the key field from the user’s log-in form. This way, the only user in the system only has
             // to enter their pass data to sign in.
-            $key = \pathinfo(\g($folder, \x\page\x())->key(), \PATHINFO_FILENAME);
+            $key = \pathinfo(\g($folder, \x\page\seek())->key(), \PATHINFO_FILENAME);
         }
         // Check token…
         if (\Is::void($token) || !\check($token, 'user')) {
@@ -203,7 +203,7 @@ namespace x\user {
             $_SESSION['form']['key'] = $key;
             \kick($link->base('/' . $sub_x, true, true));
         }
-        $file = \exist(($folder .= \D . ($name = \ltrim($key, '@'))) . '.{' . \x\page\x() . '}', 1);
+        $file = \exist(($folder .= \D . ($name = \ltrim($key, '@'))) . '.{' . \x\page\seek() . '}', 1);
         $try_max = $state->x->user->guard->try ?? 5;
         $try_now = (int) (\content($try_file = $folder . \D . '+' . \D . 'try' . \D . \hash('xxh3', \ip() ?? \P) . '.json') ?? 0);
         // Check for the log-in attempt quota. It should continue to reject the attempt, even after it successfully
