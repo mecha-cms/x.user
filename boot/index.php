@@ -7,7 +7,7 @@ namespace x\user\seek {
             return $c[$path];
         }
         $name = \pathinfo($path, \PATHINFO_FILENAME);
-        $x = \x\page\seek();
+        $x = \x\page\e8s();
         if (0 === \strpos($path, \PATH . \D) && \is_file($path)) {
             if ($f = \exist(\dirname($path) . \D . '{#,}' . $name . \D . '+' . \D . 'id.{' . $x . '}', 1)) {
                 if (0 === \filesize($f)) {
@@ -58,7 +58,7 @@ namespace x\user\seek {
             return $c[$id];
         }
         $folder = \LOT . \D . 'user' . \D . '*';
-        $x = \x\page\seek();
+        $x = \x\page\e8s();
         foreach (\glob($folder . \D . '+' . \D . 'id.{' . $x . '}', \GLOB_BRACE | \GLOB_NOSORT) as $f) {
             if (\is_file($f) && \filesize($f) && $id === (int) \trim((string) \fgets(\fopen($f, 'r')))) {
                 return ($c[$id] = \exist(\dirname($f, 2) . '.{' . $x . '}', 1));

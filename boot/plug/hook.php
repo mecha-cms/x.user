@@ -14,7 +14,7 @@
 // plug file(s) from other extension(s) are loaded, so there will be more potential for unpredictable error(s) due to
 // declaring the `User` class too early.
 
-if ($path = exist(LOT . D . 'user' . D . basename(cookie('user.name') ?? P) . '.{' . x\page\seek() . '}', 1)) {
+if ($path = exist(LOT . D . 'user' . D . basename(cookie('user.name') ?? P) . '.{' . x\page\e8s() . '}', 1)) {
     $user = new User($path);
     if (($user->token ?? 0) !== (cookie('user.token') ?? 1)) {
         $user = new User; // Invalid token!
