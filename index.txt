@@ -6,11 +6,11 @@ icon: >-
   17V19H22V17S22 13.37 15.94 13M15 4A3.39 3.39 0 0 0 13.07 4.59A5 5 0 0 1 13.07 10.41A3.39 3.39 0 0 0 15 11A3.5 3.5 0 0
   0 15 4Z
 color: '#4a8a90'
-image: /lot/x/user/index.png
+image: /asset/x/user.png
 images:
-  - /lot/x/user/index.png
-  - /lot/x/user/index/1.png
-  - /lot/x/user/index/2.png
+  - /asset/x/user.png
+  - /asset/x/user/1.png
+  - /asset/x/user/2.png
 author: Taufik Nurrohman
 type: Markdown
 version: 3.0.0
@@ -142,7 +142,7 @@ There are various ways to reference a user:
     Page content.
     ~~~
 
-    You will need to store the ID this way:
+    You will need to store the user ID this way:
 
     ~~~ .txt
     .\

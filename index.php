@@ -61,12 +61,12 @@ namespace x\user {
     }
     $part = ($part ?? 0) - 1;
     $sub = \trim($state->x->user->sub ?? 'user', '/');
-    $sub_x = \trim($state->x->user->guard->sub ?? $sub, '/');
+    $sub_covert = \trim($state->x->user->covert->sub ?? $sub, '/');
     // For `/user/…`
-    if ('GET' === $_SERVER['REQUEST_METHOD'] && $sub !== $sub_x && \substr_count($path, '/') > 0 && !\array_key_exists('exit', $_GET)) {
-        $sub_x = $sub;
+    if ('GET' === $_SERVER['REQUEST_METHOD'] && $sub !== $sub_covert && \substr_count($path, '/') > 0 && !\array_key_exists('exit', $_GET)) {
+        $sub_covert = $sub;
     }
-    if ($part < 0 && 0 === \strpos($path . '/', $sub_x . '/')) {
+    if ($part < 0 && 0 === \strpos($path . '/', $sub_covert . '/') && !\exist(\LOT . \D . 'page' . \D . $path . '.{' . \x\page\x() . '}', 1)) {
         \Hook::set('route', __NAMESPACE__ . "\\route", 90);
         \Hook::set('route.user', __NAMESPACE__ . "\\route__user", 100);
         // A user does not need to exist in order to declare route query data. Given the subjective nature of this
@@ -74,12 +74,12 @@ namespace x\user {
         // used across the route since Mecha lacks a native mechanism to collect route information.
         \State::set([
             'is' => [
-                'secure' => $sub !== $sub_x,
+                'secure' => $sub !== $sub_covert,
                 'user' => true
             ],
             'q' => [
                 'user' => [
-                    'name' => $path !== $sub_x ? \substr(\strstr($path, '/'), 1) : null,
+                    'name' => $path !== $sub_covert ? \substr(\strstr($path, '/'), 1) : null,
                     'part' => null
                 ]
             ]
@@ -97,7 +97,7 @@ namespace x\user {
         }
         \extract(\lot(), \EXTR_SKIP);
         $sub = \trim($state->x->user->sub ?? 'user', '/');
-        $sub_x = \trim($state->x->user->guard->sub ?? $sub, '/');
+        $sub_covert = \trim($state->x->user->covert->sub ?? $sub, '/');
         $with_alert = isset($state->x->alert);
         // For `/user/…`
         if ($name = $state->q('user.name')) {
@@ -125,7 +125,7 @@ namespace x\user {
                     $with_alert && \Alert::error('Invalid token.');
                 }
                 // Redirect to the log-in page (by default)
-                \kick($kick ?? $link->base('/' . $sub_x, [
+                \kick($kick ?? $link->base('/' . $sub_covert, [
                     'exit' => false,
                     'kick' => false
                 ], true));
@@ -195,16 +195,16 @@ namespace x\user {
                 // Trigger the hook
                 \Hook::hit('on.user.start', [$file], new \User($file));
                 // Redirect to the user page (by default)
-                \kick($kick ?? $link->base('/' . $sub_x, [
+                \kick($kick ?? $link->base('/' . $sub_covert, [
                     'kick' => false
                 ], true));
             }
             // Store form `key` to session
             $_SESSION['form']['key'] = $key;
-            \kick($link->base('/' . $sub_x, true, true));
+            \kick($link->base('/' . $sub_covert, true, true));
         }
         $file = \exist(($folder .= \D . ($name = \ltrim($key, '@'))) . '.{' . \x\page\x() . '}', 1);
-        $try_max = $state->x->user->guard->try ?? 5;
+        $try_max = $state->x->user->try->max ?? 5;
         $try_now = (int) (\content($try_file = $folder . \D . '+' . \D . 'try' . \D . \hash('xxh3', \ip() ?? \P) . '.json') ?? 0);
         // Check for the log-in attempt quota. It should continue to reject the attempt, even after it successfully
         // figures out the user’s pass value.
@@ -220,7 +220,7 @@ namespace x\user {
                 \kick('/');
             }
             $with_alert && \Alert::error('Too many failed attempts.');
-            \kick($link->base('/' . $sub_x, true, true));
+            \kick($link->base('/' . $sub_covert, true, true));
         }
         if (0 === $error) {
             // Check if user already exists…
@@ -280,6 +280,6 @@ namespace x\user {
                 \Hook::hit('on.user.try', [$file, $try_now, $try_max], new \User($file));
             }
         }
-        \kick($link->base('/' . $sub_x, true, true));
+        \kick($link->base('/' . $sub_covert, true, true));
     }
 }

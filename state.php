@@ -1,9 +1,7 @@
 <?php
 
 return [
-    'guard' => [
-        'sub' => null, // Secret log-in path
-        'try' => 5 // Maximum log-in attempt
-    ],
-    'sub' => '/user'
+    'covert' => ['sub' => null], // Secret log-in path
+    'sub' => '/user',
+    'try' => ['max' => 5] // Maximum log-in attempt
 ];
