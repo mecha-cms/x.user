@@ -16,7 +16,7 @@ class User extends Page {
         if (!is_string($name = $this->name())) {
             return null;
         }
-        return '/' . implode('/', _map([state('x.user.sub') ?? 'user', $name], fn ($v) => rawurlencode($v)));
+        return '/' . implode('/', _map([trim(state('x.user.sub') ?? 'user', '/'), $name], fn ($v) => rawurlencode($v)));
     }
 
     public function user() {

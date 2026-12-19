@@ -57,7 +57,7 @@ namespace x\user\seek {
         return ($c[$path] = null);
     }
     function name(int $id) {
-        if (is_string($path = _path($id))) {
+        if (is_string($path = path($id))) {
             $name = pathinfo($path, PATHINFO_FILENAME);
             if ('~' === ($name[0] ?? 0)) {
                 return null;
