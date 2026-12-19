@@ -12,7 +12,7 @@ namespace x\user {
     use Alert, Asset, Hook, State, To, User, Users;
     use const D, LOT, P, PATH, TEST;
     use const EXTR_SKIP, PASSWORD_DEFAULT;
-    use function _abort, _check, _content, _cookie, _delete, _exist, _first, _ip, _kick, _lot, _status, g, i, q, x\page\part, x\page\x;
+    use function _abort, _check, _content, _cookie, _delete, _exist, _first, _ip, _kick, _status, _top, g, i, q, x\page\part, x\page\x;
     use function array_key_exists, basename, chmod, date, defined, dirname, extract, file_get_contents, file_put_contents, function_exists, hash, is_dir, is_file, is_int, is_string, ltrim, mkdir, password_get_info, password_hash, password_verify, str_repeat, strlen, strpos, strstr, strtr, substr, substr_count, trim;
     function page__author($author) {
         $author ??= _first($this->offsetGet('authors') ?? []);
