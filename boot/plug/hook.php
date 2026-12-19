@@ -14,11 +14,11 @@
 // plug file(s) from other extension(s) are loaded, so there will be more potential for unpredictable error(s) due to
 // declaring the `User` class too early.
 
-if ($path = exist(LOT . D . 'user' . D . basename(cookie('user.name') ?? P) . '.{' . x\page\x() . '}', 1)) {
+if ($path = _exist(LOT . D . 'user' . D . basename(_cookie('user.name') ?? P) . '.{' . x\page\x() . '}', 1)) {
     $user = new User($path);
-    if (($user->token ?? 0) !== (cookie('user.token') ?? 1)) {
+    if (($user->token ?? 0) !== (_cookie('user.token') ?? 1)) {
         $user = new User; // Invalid token!
     }
 }
 
-lot('user', $user ?? new User);
+_top('user', $user ?? new User);
