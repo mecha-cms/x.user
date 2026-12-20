@@ -13,7 +13,7 @@ namespace x\user {
     use const D, LOT, P, PATH, TEST;
     use const EXTR_SKIP, PASSWORD_DEFAULT;
     use function _abort, _check, _content, _cookie, _delete, _exist, _first, _ip, _kick, _status, _top, g, i, q, x\page\part, x\page\x;
-    use function array_key_exists, basename, chmod, date, defined, dirname, extract, file_get_contents, file_put_contents, function_exists, hash, is_dir, is_file, is_int, is_string, ltrim, mkdir, password_get_info, password_hash, password_verify, str_repeat, strlen, strpos, strstr, strtr, substr, substr_count, trim;
+    use function array_key_exists, basename, chmod, date, defined, dirname, extract, file_get_contents, file_put_contents, function_exists, hash, is_dir, is_file, is_int, is_string, ltrim, mkdir, password_get_info, password_hash, password_verify, rawurldecode, str_repeat, strlen, strpos, strstr, strtr, substr, substr_count, trim;
     function page__author($author) {
         $author ??= _first($this->offsetGet('authors') ?? []);
         if (is_string($author ?? 0) && '@' === ($author[0] ?? 0) && ($file = _exist(LOT . D . 'user' . D . substr($author, 1) . '.{' . x() . '}', 1))) {
@@ -64,14 +64,14 @@ namespace x\user {
     if ($part = part($path = trim($link->path ?? "", '/'))) {
         $path = substr($path, 0, -strlen('/' . $part));
     }
-    $part = ($part ?? 0) - 1;
+    $at = ($part ?? 0) - 1;
     $sub = trim($state->x->user->sub ?? 'user', '/');
     $sub_covert = trim($state->x->user->covert->sub ?? $sub, '/');
     // For `/user/…`
     if ('GET' === $_SERVER['REQUEST_METHOD'] && $sub !== $sub_covert && substr_count($path, '/') > 0 && !array_key_exists('exit', $_GET)) {
         $sub_covert = $sub;
     }
-    if ($part < 0 && 0 === strpos($path . '/', $sub_covert . '/') && !_exist(LOT . D . 'page' . D . $path . '.{' . x() . '}', 1)) {
+    if ($at < 0 && 0 === strpos($path . '/', $sub_covert . '/') && !_exist(LOT . D . 'page' . D . rawurldecode($path) . '.{' . x() . '}', 1)) {
         Hook::set('route', route(...), 90);
         Hook::set('route.user', route__user(...), 100);
         // A user does not need to exist in order to declare route query data. Given the subjective nature of this
@@ -84,7 +84,7 @@ namespace x\user {
             ],
             'q' => [
                 'user' => [
-                    'name' => $path !== $sub_covert ? substr(strstr($path, '/'), 1) : null,
+                    'name' => $path !== $sub_covert ? rawurldecode(substr(strstr($path, '/'), 1)) : null,
                     'part' => null
                 ]
             ]
@@ -100,7 +100,7 @@ namespace x\user {
         if (null !== $content) {
             return $content;
         }
-        extract(_top(), \EXTR_SKIP);
+        extract(_top(), EXTR_SKIP);
         $sub = trim($state->x->user->sub ?? 'user', '/');
         $sub_covert = trim($state->x->user->covert->sub ?? $sub, '/');
         $with_alert = isset($state->x->alert);
@@ -201,7 +201,7 @@ namespace x\user {
                 ], true));
             }
             // Store form `key` to session
-            $_SESSION['form']['key'] = $key;
+            _session('form.key', $key);
             _kick($link->base('/' . $sub_covert, true, true));
         }
         $file = _exist(($folder .= D . ($name = ltrim($key, '@'))) . '.{' . x() . '}', 1);
